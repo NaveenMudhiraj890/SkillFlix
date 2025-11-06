@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Netflix Dark Theme */
+    --background: 0 0% 7%;
+    --foreground: 0 0% 98%;
+    
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+    
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
+    
+    /* Netflix Red Primary */
+    --primary: 0 79% 47%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+    
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 70%;
+    
+    --accent: 0 79% 47%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 79% 47%;
+    
+    --radius: 0.5rem;
+  }
+  
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-secondary;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary;
+  }
+}
+
+@layer components {
+  /* Netflix-style card hover effect */
+  .skill-card {
+    @apply relative overflow-hidden rounded-lg transition-all duration-300;
+  }
+  
+  .skill-card:hover {
+    @apply scale-105 z-10;
+    box-shadow: 0 8px 32px rgba(229, 9, 20, 0.3);
+  }
+  
+  .skill-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-60 transition-opacity duration-300;
+  }
+  
+  .skill-card:hover::before {
+    @apply opacity-80;
+  }
+  
+  /* XP Bar */
+  .xp-bar {
+    @apply relative h-3 bg-secondary rounded-full overflow-hidden;
+  }
+  
+  .xp-bar-fill {
+    @apply h-full bg-gradient-to-r from-primary via-red-500 to-orange-500 rounded-full transition-all duration-1000;
+    box-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+  }
+  
+  /* Badge glow effect */
+  .badge-glow {
+    @apply relative;
+    filter: drop-shadow(0 0 8px rgba(229, 9, 20, 0.6));
+  }
+  
+  /* Netflix-style text gradient */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-red-500 to-orange-500 bg-clip-text text-transparent;
+  }
+  
+  /* Smooth entrance animations */
+  .animate-entrance {
+    animation: fade-in 0.5s ease-out, scale-in 0.5s ease-out;
+  }
+  
+  /* Video container */
+  .video-container {
+    @apply relative w-full overflow-hidden rounded-lg;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+  }
+  
+  /* Category pill */
+  .category-pill {
+    @apply px-4 py-2 rounded-full bg-secondary text-foreground text-sm font-medium transition-all duration-200 cursor-pointer;
+  }
+  
+  .category-pill:hover {
+    @apply bg-primary text-primary-foreground;
+  }
+  
+  .category-pill.active {
+    @apply bg-primary text-primary-foreground;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+  
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+  }
+}
